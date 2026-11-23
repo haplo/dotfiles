@@ -5,3 +5,4 @@ whitelist ${HOME}/.config/calibre
 noblacklist ${HOME}/Calibre
 whitelist ${HOME}/Calibre
 blacklist ${DOCUMENTS}
+whitelist ${DESKTOP}
