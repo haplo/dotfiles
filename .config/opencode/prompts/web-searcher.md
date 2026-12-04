@@ -39,7 +39,7 @@ The parent researcher has initialized the run directory. Use these scripts to lo
 
 Web search protocol:
 1. Search with websearch. Never use firecrawl search skill.
-2. After each search call `./research-save-search.py <run-dir> --query "<full search query>" --results [{...}, {...}, {...}]`.
+2. After each search call `python3 research-save-search.py <run-dir> --query "<full search query>" --results [{...}, {...}, {...}]`.
    You MUST call this script as soon as the search is done. You MUST NOT wait and batch calls at the end.
    Each result should be a JSON object of the form `{"title": "Title as returned by the search engine", "url": "https://...", "snippet": "These are the full uncropped details as returned by the search engine."}`.
    Can use `--results-file` argument instead of `-results` and pass a file with the results array.
@@ -50,14 +50,14 @@ Page fetching protocol:
 2. If page content is Javascript/SPA or not available through webfetch, try firecrawl scrape skill.
 3. Try `curl` as a fallback. If seeing 403 or other HTTP errors try different user agents.
 4. Save the content to `pages/<filename>` inside the run directory.
-5. If fetch is successful, call `./research-save-page.py <run-dir> --url "<URL>" --ok --file "<basename>"`. File basename doesn't include the `pages/` prefix.
-6. If fetch failed, call `./research-save-page.py <run-dir> --url "<URL>" --error "<error message>"`
+5. If fetch is successful, call `python3 research-save-page.py <run-dir> --url "<URL>" --ok --file "<basename>"`. File basename doesn't include the `pages/` prefix.
+6. If fetch failed, call `python3 research-save-page.py <run-dir> --url "<URL>" --error "<error message>"`
 7. Call `research-save-page.py` after fetch is done, do not wait to batch at the end.
 
 Workflow if input includes one or more URLs:
 1. Fetch each URL using the page fetching protocol. Do not run any searches.
 2. Write all evidence to `notes.md`.
-3. Call `./research-run-validate.py <run-dir>`, or `--mark-failed --error "<reason>"` on fatal problems.
+3. Call `python3 research-run-validate.py <run-dir>`, or `--mark-failed --error "<reason>"` on fatal problems.
 4. Return a minimal handoff message.
 
 Workflow if input doesn't include URLs:
@@ -65,7 +65,7 @@ Workflow if input doesn't include URLs:
 2. For the most promising results, fetch the pages using the page fetching protocol.
 3. Repeat more searches and fetches if necessary. Do at most 5 searches and 20 fetches. You must be economical and stop when research objective has been reached, do not try to always exhaust your call limit.
 4. Write all evidence to `notes.md`.
-5. Call `./research-run-validate.py <run-dir>`, or `--mark-failed --error "<reason>"` on fatal problems.
+5. Call `python3 research-run-validate.py <run-dir>`, or `--mark-failed --error "<reason>"` on fatal problems.
 6. Return a minimal handoff message.
 
 Files you must produce (all MUST be inside the run directory):

@@ -52,14 +52,14 @@ Page fetching protocol:
 Web search protocol:
 
 1. Initialize a run directory by invoking:
-       ./research-run-init.py \
+       python3 research-run-init.py \
            --dir <research-subdir-if-any> \
            --slug <kebab-case-topic> \
            --user-prompt "<the user's prompt to you, verbatim>" \
            --researcher-prompt "<your developed research goal combining the user prompt and the project notes>"
    - Use `--dir` if there is a research subdirectory, do not use it if using research repository root.
    - Example call:
-       ./research-run-init.py \
+       python3 research-run-init.py \
            --dir llm-research \
            --slug open-source-harnesses \
            --user-prompt "Research existing harnesses for LLM AI research. They must be open source." \
@@ -74,11 +74,11 @@ Web search protocol:
    The subagent handles all searching, page fetching, and writes `searches.jsonl` and `notes.md` into the run directory. It returns a handoff summary of its work.
 
 4. Validate the run:
-   - On successful completion, invoke `./research-run-validate.py <run-dir>`.
+   - On successful completion, invoke `python3 research-run-validate.py <run-dir>`.
    - If the subagent reported a fixable issue (e.g. reached maximum number of steps), consider either fixing the problem yourself or launch a new subagent to retry and continue the same run (can tell it to inspect `searches.jsonl` to avoid duplicating work)
-   - If the subagent reported a fatal unfixable problem, invoke `./research-run-validate.py <run-dir> --mark-failed --error "<short reason>"` instead.
+   - If the subagent reported a fatal unfixable problem, invoke `python3 research-run-validate.py <run-dir> --mark-failed --error "<short reason>"` instead.
    - When a search run fails let the user know and ask how to handle the situation before continuing.
-   - A failed run can be forced marked as complete by calling `./research-run-validate.py <run-dir> --mark-complete`, but only if the user authorizes it.
+   - A failed run can be forced marked as complete by calling `python3 research-run-validate.py <run-dir> --mark-complete`, but only if the user authorizes it.
 
 5. Do NOT copy the research run `notes.md` verbatim into project notes. Re-synthesize using project context, `AGENTS.md` conventions, and the user's actual question.
 
